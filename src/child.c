@@ -47,6 +47,13 @@ int isolate_fs(const char *rootfs) {
 int child_main(void *arg) {
     config *cfg = arg;
 
+    if (cfg->sync_fd >= 0) {
+        char byte;
+        ssize_t n = read(cfg->sync_fd, &byte, 1);
+        close(cfg->sync_fd);
+        if (n != 1) die("parent did not confirm cgroup setup");
+    }
+
     if (sethostname(cfg->hostname, strlen(cfg->hostname)) != 0)
         die_errno("sethostname");
 
