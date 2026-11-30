@@ -1,0 +1,5 @@
+minicr
+*.o
+rootfs/
+*.tar.gz
+tests/tmp/
