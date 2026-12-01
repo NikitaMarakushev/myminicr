@@ -3,3 +3,5 @@ minicr
 rootfs/
 *.tar.gz
 tests/tmp/
+memhog
+memhog
